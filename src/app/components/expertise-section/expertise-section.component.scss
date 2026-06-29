@@ -31,9 +31,11 @@ section {
 .expertise-body {
   position: relative;
   min-height: 290px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
-// ── Small cards grid ─────────────────────────────────────
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(160px, 1fr));
@@ -142,7 +144,6 @@ section {
   transition: transform var(--transition);
 }
 
-// ── Animated expanding card overlay ──────────────────────
 .expanding-card {
   position: fixed;
   z-index: 999;
@@ -196,14 +197,16 @@ section {
   }
 }
 
-// ── Large detail card ────────────────────────────────────
 .expertise-detail {
   min-height: 520px;
   display: grid;
-  grid-template-columns: 1fr 0.95fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   gap: 3rem;
   align-items: stretch;
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: clamp(1.8rem, 3vw, 3.2rem);
   cursor: pointer;
   background:
@@ -219,6 +222,7 @@ section {
   opacity: 0;
   transform: scale(0.985);
   transform-origin: center;
+  overflow: hidden;
   transition:
     opacity 0.24s ease,
     transform 0.24s ease,
@@ -275,7 +279,10 @@ section {
   flex-direction: column;
   justify-content: center;
   max-width: 680px;
+  min-width: 0;
   padding-top: 2rem;
+  overflow-wrap: anywhere;
+  word-break: normal;
 
   .detail-eyebrow {
     color: var(--accent);
@@ -302,13 +309,34 @@ section {
   }
 }
 
-// ── Expertise detail images ──────────────────────────────
+.detail-description {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.detail-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-lt);
+    border-color: var(--accent-lt);
+  }
+}
+
 .detail-media {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   min-height: 390px;
+  min-width: 0;
 }
 
 .detail-image {
@@ -354,7 +382,6 @@ section {
   transition: background var(--transition);
 }
 
-// ── Lightbox, same behavior as Portfolio ─────────────────
 .lightbox {
   position: fixed;
   inset: 0;
@@ -389,7 +416,6 @@ section {
   }
 }
 
-// ── Responsive ───────────────────────────────────────────
 @media (max-width: 1100px) {
   .cards-grid {
     grid-template-columns: repeat(3, minmax(180px, 1fr));
@@ -412,6 +438,7 @@ section {
 
   .expertise-body {
     min-height: auto;
+    overflow-x: hidden;
   }
 
   .cards-grid {
@@ -433,18 +460,24 @@ section {
   }
 
   .expertise-detail {
+    width: 100%;
+    max-width: 100%;
     min-height: auto;
     grid-template-columns: 1fr;
     gap: 2.4rem;
+    padding-inline: 1.4rem;
   }
 
   .detail-content {
+    width: 100%;
+    max-width: 100%;
     padding-top: 3.4rem;
     text-align: center;
     margin-inline: auto;
   }
 
   .detail-media {
+    width: 100%;
     min-height: 420px;
   }
 }
@@ -478,7 +511,10 @@ section {
   }
 
   .expertise-detail {
+    width: 100%;
+    max-width: 100%;
     padding: 1.2rem;
+    margin-inline: 0;
   }
 
   .detail-close {

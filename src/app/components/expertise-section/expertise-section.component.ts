@@ -12,6 +12,9 @@ interface ExpertiseItem {
   title: string;
   shortText: string;
   description: string;
+  descriptionAfterLink?: string;
+  linkLabel?: string;
+  linkUrl?: string;
   images: ExpertiseImage[];
 }
 
@@ -92,7 +95,7 @@ export class ExpertiseSectionComponent implements OnDestroy {
           alt: 'פיתוח תוכן'
         },
         {
-          src: 'images/16.jpeg',
+          src: 'images/19.jpeg',
           alt: 'פיתוח תוכן'
         }
       ]
@@ -101,7 +104,11 @@ export class ExpertiseSectionComponent implements OnDestroy {
       title: 'יזמות חברתית',
       shortText: 'פיתוח רעיונות חדשים, פיילוטים קהילתיים ומודלים שמחברים בין אנשים.',
       description:
-        'למידה מעשייה בשטח וחיבור של רעיונות חדשניים אל המערכות הציבוריות: מוזמנים לעקוב אחר הקהילה שלי בפייסבוק: "קהילה בעיר הגדולה" (לינק? https://www.facebook.com/groups/1811690446162170) בה אני מתעסקת באתגר של פיתוח והעמקה של קשרים חברתיים בין תושבים ונשים שגרים בשכנות בערים הגדולות. וכן בשאלה כיצד נכון לחבר אותם בינם לבין עצמם ובינם לעיר במטרה לעודד בריאות, חוסן, שייכות וחיבור לעיר בה הם גרים.',
+        'למידה מעשייה בשטח וחיבור של רעיונות חדשניים אל המערכות הציבוריות. מוזמנים לעקוב אחר הקהילה שלי בפייסבוק: ',
+      linkLabel: 'קהילה בעיר הגדולה',
+      linkUrl: 'https://www.facebook.com/groups/1811690446162170',
+      descriptionAfterLink:
+        ' בה אני מתעסקת באתגר של פיתוח והעמקה של קשרים חברתיים בין תושבים ונשים שגרים בשכנות בערים הגדולות. וכן בשאלה כיצד נכון לחבר אותם בינם לבין עצמם ובינם לעיר במטרה לעודד בריאות, חוסן, שייכות וחיבור לעיר בה הם גרים.',
       images: [
         {
           src: 'images/8.jpeg',

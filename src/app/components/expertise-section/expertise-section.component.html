@@ -67,8 +67,23 @@
 
           <h3>{{ selectedItem.title }}</h3>
 
-          <p>
+          <p class="detail-description">
             {{ selectedItem.description }}
+
+            <a
+              *ngIf="selectedItem.linkUrl && selectedItem.linkLabel"
+              class="detail-link"
+              [href]="selectedItem.linkUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="$event.stopPropagation()"
+            >
+              {{ selectedItem.linkLabel }}
+            </a>
+
+            <ng-container *ngIf="selectedItem.descriptionAfterLink">
+              {{ selectedItem.descriptionAfterLink }}
+            </ng-container>
           </p>
         </div>
 
