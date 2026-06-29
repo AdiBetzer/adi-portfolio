@@ -1,0 +1,27 @@
+<section id="portfolio">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">עבודות נבחרות</p>
+      <h2 class="section-title">תיק עבודות</h2>
+    </div>
+
+    <div class="grid">
+      <div class="grid-item" *ngFor="let item of items" (click)="openLightbox(item.img)">
+        <div class="img-wrap">
+          <img [src]="item.img" [alt]="item.category" loading="lazy"
+               [class.img-contain]="item.contain"
+               onerror="this.style.display='none'">
+          <div class="img-placeholder"></div>
+        </div>
+        <div class="item-info">
+          <span class="item-category">{{ item.category }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" *ngIf="activeImg" (click)="closeLightbox()">
+  <img [src]="activeImg" alt="">
+</div>

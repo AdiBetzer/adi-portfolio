@@ -1,0 +1,55 @@
+<section id="contact">
+  <div class="container contact-inner">
+
+    <div class="contact-left">
+      <p class="section-label">צרו קשר</p>
+      <h2 class="section-title">בואו נעבוד<br>יחד.</h2>
+      <p class="contact-sub">
+        יש לכם פרויקט בראש? אשמח לשמוע עליו.
+        מלאו את הטופס או פנו אליי ישירות.
+      </p>
+      <a href="mailto:adibetzer123&#64;gmail.com" class="email-link">
+        adibetzer123&#64;gmail.com
+      </a>
+    </div>
+
+    <div class="contact-right">
+      <div class="success-msg" *ngIf="submitted()">
+        <p>תודה! אחזור אליכם בקרוב.</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" *ngIf="!submitted()" #f="ngForm">
+        <div class="row-2">
+          <div class="field">
+            <label for="name">שם</label>
+            <input id="name" name="name" type="text"
+                   [(ngModel)]="form.name" required placeholder="השם שלך">
+          </div>
+          <div class="field">
+            <label for="email">אימייל</label>
+            <input id="email" name="email" type="email"
+                   [(ngModel)]="form.email" required placeholder="your&#64;email.com">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">נושא</label>
+          <input id="subject" name="subject" type="text"
+                 [(ngModel)]="form.subject" placeholder="במה מדובר?">
+        </div>
+
+        <div class="field">
+          <label for="message">הודעה</label>
+          <textarea id="message" name="message" rows="5"
+                    [(ngModel)]="form.message" required
+                    placeholder="ספרו לי על הפרויקט שלכם..."></textarea>
+        </div>
+
+        <button type="submit" [disabled]="f.invalid" class="btn-submit">
+          שליחת הודעה
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>

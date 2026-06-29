@@ -1,59 +1,70 @@
-# AdiPortfolio
+# My Portfolio — Angular Single Page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.24.
+## Quick Start
 
-## Development server
+### 1. Scaffold the Angular project
+```bash
+ng new my-portfolio --standalone --routing=false --style=scss
+cd my-portfolio
+```
 
-To start a local development server, run:
+### 2. Replace the src/ files
+Copy everything from this folder into your project's `src/` directory,
+replacing the default files Angular generated.
 
+### 3. Run locally
 ```bash
 ng serve
 ```
+Open http://localhost:4200
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Customise
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| What              | Where                                              |
+|-------------------|----------------------------------------------------|
+| Your name         | `navbar.component.ts` → `logo` + `footer.component.html` |
+| Hero headline     | `hero.component.html`                              |
+| Your photo        | `hero.component.html` → replace `.image-placeholder` with `<img src="assets/your-photo.jpg">` |
+| Bio text          | `about.component.html`                             |
+| Stats (12+, 50+…) | `about.component.html`                             |
+| Services list     | `services.component.ts` → `services` array        |
+| Portfolio images  | `portfolio.component.ts` → `items` array + `src/assets/portfolio/` |
+| Contact email     | `contact.component.html`                           |
+| Social links      | `footer.component.html`                            |
+| Accent color      | `styles.scss` → `--accent`                        |
 
-```bash
-ng generate component component-name
+---
+
+## Connect the Contact Form (free options)
+
+**Formspree** (easiest):
+1. Sign up at formspree.io and create a form
+2. In `contact.component.ts`, replace `onSubmit()` with a fetch to your Formspree endpoint
+
+```ts
+async onSubmit() {
+  await fetch('https://formspree.io/f/YOUR_ID', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(this.form)
+  });
+  this.submitted.set(true);
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
+
+## Deploy to Vercel
 
 ```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
+# Build
 ng build
+
+# Push to GitHub, then import repo at vercel.com
+# Build command:   ng build
+# Output dir:      dist/my-portfolio/browser
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Then connect your .co.il domain in Vercel → Settings → Domains.

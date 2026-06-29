@@ -1,0 +1,99 @@
+<section id="expertise" class="expertise-section">
+  <div class="container expertise-inner">
+
+    <div class="expertise-heading">
+      <p class="section-label">תחומי מומחיות</p>
+
+      <h2 class="section-title">
+        מחברת בין רעיון, אנשים ושטח.
+      </h2>
+
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="expertise-body">
+
+      <div
+        class="cards-grid"
+        [class.is-hidden]="selectedItem"
+        [class.is-opening-detail]="isOpeningDetail"
+        aria-label="תחומי התמחות לבחירה"
+      >
+        <button
+          #expertiseCard
+          type="button"
+          class="expertise-card"
+          *ngFor="let item of expertiseItems; let i = index; trackBy: trackByTitle"
+          [class.is-selected-for-transition]="transitionIndex === i"
+          (click)="onCardClick(item, i, expertiseCard)"
+          [attr.aria-label]="'פתח מידע על ' + item.title"
+        >
+          <span class="card-face card-front">
+            <span class="card-title">{{ item.title }}</span>
+          </span>
+        </button>
+      </div>
+
+      <div
+        class="expanding-card"
+        *ngIf="transitionItem"
+        [class.is-growing]="isTransitionGrowing"
+        [ngStyle]="transitionCardStyle"
+        aria-hidden="true"
+      >
+        <div class="expanding-card-inner"></div>
+      </div>
+
+      <article
+        class="expertise-detail"
+        *ngIf="selectedItem"
+        [class.is-open]="isDetailOpen"
+        (click)="closeDetail()"
+        role="button"
+        tabindex="0"
+        aria-label="סגירת פירוט וחזרה לתחומי המומחיות"
+      >
+        <button
+          type="button"
+          class="detail-close"
+          (click)="$event.stopPropagation(); closeDetail()"
+          aria-label="סגירת פירוט וחזרה לתחומים"
+        >
+          ×
+        </button>
+
+        <div class="detail-content">
+          <p class="detail-eyebrow">תחום מומחיות</p>
+
+          <h3>{{ selectedItem.title }}</h3>
+
+          <p>
+            {{ selectedItem.description }}
+          </p>
+        </div>
+
+        <div class="detail-media">
+          <div
+            class="detail-image"
+            *ngFor="let image of selectedItem.images"
+            (click)="$event.stopPropagation(); openLightbox(image.src)"
+          >
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            >
+            <div class="img-placeholder"></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="lightbox" *ngIf="activeImg" (click)="closeLightbox()">
+  <img [src]="activeImg" alt="">
+</div>

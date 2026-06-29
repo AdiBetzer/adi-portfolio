@@ -1,0 +1,15 @@
+<nav [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <div class="container nav-inner">
+    <a class="logo" href="#hero"><img src="images/logo.png" alt="עדי בצר" class="logo-img" /></a>
+
+    <ul class="nav-links" [class.open]="menuOpen()">
+      <li *ngFor="let link of links">
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      </li>
+    </ul>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
