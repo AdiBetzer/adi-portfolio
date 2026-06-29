@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # My Portfolio — Angular Single Page
 
 ## Quick Start
@@ -68,3 +69,7 @@ ng build
 ```
 
 Then connect your .co.il domain in Vercel → Settings → Domains.
+=======
+# adi-portfolio
+adi-portfolio
+>>>>>>> 1c700736dc6840c42350f230ba21f2cc48019392
